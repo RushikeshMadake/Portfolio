@@ -10,25 +10,31 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
-        obsidian: '#050508',
-        surface: '#0c0c14',
-        violetGlow: '#a855f7',
-        indigoGlow: '#6366f1',
-        cyanGlow: '#38bdf8',
+        obsidian: '#08090c',
+        charcoal: '#101218',
+        gold: {
+          100: '#f7ecd0',
+          200: '#ecd79e',
+          300: '#e0be70',
+          400: '#d4af6a',
+          500: '#b89046',
+          600: '#9a7228',
+          700: '#7a571c',
+        },
+        slateInk: '#0f172a',
       },
       animation: {
-        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        float: 'float 6s ease-in-out infinite',
         blink: 'blink 1s step-end infinite',
+        'grid-drift': 'gridDrift 24s linear infinite',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
         blink: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0' },
+        },
+        gridDrift: {
+          '0%': { backgroundPosition: '0 0' },
+          '100%': { backgroundPosition: '64px 64px' },
         },
       },
     },

@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ABOUT, COLLABORATIONS, PROFILE } from '../data/portfolioData';
+import PremiumCard from './PremiumCard';
 
 const STAT_ICONS = {
   code: Code2,
@@ -62,104 +63,66 @@ export default function AboutSection() {
   return (
     <section id="about" className="relative py-24 sm:py-28 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Dramatic Centered Heading (matches video reel frame 00:12) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="mb-14 text-center"
         >
-          <h2 className="font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl md:text-6xl">
-            ABOUT <span className="gradient-text-violet">ME?</span>
-          </h2>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-            A quick glimpse into who I am, what drives me, and how I build.
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#9a7228] dark:text-[#d4af6a]">
+            Profile &amp; Philosophy
           </p>
+          <h2 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+            About <span className="gradient-text-gold">Me</span>
+          </h2>
         </motion.div>
 
-        {/* Main 2-Column About Showcase */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Left: Portrait with Circuit-Board Neon Backdrop (matches reel 00:14–00:16) */}
+          {/* Left: Portrait framed harmoniously in charcoal & warm gold */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -28 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 p-2 shadow-2xl dark:border-white/10">
-              {/* Circuit lines overlay glow */}
-              <div className="pointer-events-none absolute inset-0 circuit-grid opacity-60" />
-              <div className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full bg-cyan-400/25 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-violet-500/30 blur-3xl" />
-
-              {/* Decorative neon corner traces */}
-              <svg
-                className="pointer-events-none absolute inset-0 z-20 h-full w-full opacity-55"
-                viewBox="0 0 400 480"
-                fill="none"
-              >
-                <path
-                  d="M0 90 H50 L74 114 V180"
-                  stroke="url(#circuitCyan)"
-                  strokeWidth="1.5"
-                />
-                <circle cx="74" cy="180" r="3" fill="#38bdf8" />
-                <path
-                  d="M400 340 H345 L320 315 V250"
-                  stroke="url(#circuitViolet)"
-                  strokeWidth="1.5"
-                />
-                <circle cx="320" cy="250" r="3" fill="#a855f7" />
-                <defs>
-                  <linearGradient id="circuitCyan" x1="0" y1="90" x2="74" y2="180">
-                    <stop stopColor="#38bdf8" stopOpacity="0" />
-                    <stop offset="1" stopColor="#38bdf8" />
-                  </linearGradient>
-                  <linearGradient id="circuitViolet" x1="400" y1="340" x2="320" y2="250">
-                    <stop stopColor="#a855f7" stopOpacity="0" />
-                    <stop offset="1" stopColor="#a855f7" />
-                  </linearGradient>
-                </defs>
-              </svg>
-
-              <div className="relative z-10 overflow-hidden rounded-2xl">
+            <PremiumCard maxTilt={5} className="mx-auto max-w-md rounded-3xl p-2.5 shadow-2xl">
+              <div className="relative overflow-hidden rounded-2xl bg-[#0b0d12]">
                 <img
                   src={PROFILE.aboutPortrait}
                   alt={PROFILE.fullName}
                   className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050508]/90 via-[#050508]/35 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#08090c]/92 via-[#08090c]/40 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
                   <div>
                     <p className="font-display text-sm font-semibold text-white">
                       {PROFILE.fullName}
                     </p>
-                    <p className="text-[11px] text-cyan-300/90">{PROFILE.location}</p>
+                    <p className="text-[11px] text-[#ecd79e]">{PROFILE.location}</p>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[10px] font-medium text-slate-200 backdrop-blur-md">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-medium text-slate-200 backdrop-blur-md">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Open to Connect
+                    Available
                   </span>
                 </div>
               </div>
-            </div>
+            </PremiumCard>
           </motion.div>
 
           {/* Right: Who am I Card + Stats + Hobbies */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: 0.08 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-6 lg:col-span-7"
           >
-            {/* Who am I Glass Card */}
-            <div className="glass-card glass-card-hover rounded-3xl p-6 sm:p-8">
+            <PremiumCard maxTilt={3.5} className="rounded-3xl p-6 sm:p-8">
               <div className="mb-4 inline-flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-violet-500 dark:text-violet-400" />
-                <h3 className="font-display text-2xl font-bold text-violet-600 dark:text-violet-400">
+                <Sparkles className="h-4 w-4 text-[#b89046] dark:text-[#d4af6a]" />
+                <h3 className="font-display text-2xl font-bold text-[#9a7228] dark:text-[#ecd79e]">
                   Who am I?
                 </h3>
               </div>
@@ -168,35 +131,38 @@ export default function AboutSection() {
                   <p key={i}>{para}</p>
                 ))}
               </div>
-            </div>
+            </PremiumCard>
 
-            {/* 4 Animated Stat Counter Cards */}
+            {/* 4 Animated Stat Counter Cards with 3D Tilt & Spotlight */}
             <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
               {ABOUT.stats.map((stat) => {
                 const Icon = STAT_ICONS[stat.icon] || Code2;
                 return (
-                  <div
+                  <PremiumCard
                     key={stat.label}
-                    className="glass-card glass-card-hover flex flex-col items-center justify-center rounded-2xl px-3 py-5 text-center"
+                    maxTilt={8}
+                    className="flex flex-col items-center justify-center rounded-2xl px-3 py-5 text-center"
                   >
-                    <span className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/12 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <p className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                      <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                    </p>
-                    <p className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      {stat.label}
-                    </p>
-                  </div>
+                    <div className="flex flex-col items-center">
+                      <span className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#d4af6a]/15 text-[#9a7228] dark:text-[#e0be70]">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <p className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+                        <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                      </p>
+                      <p className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        {stat.label}
+                      </p>
+                    </div>
+                  </PremiumCard>
                 );
               })}
             </div>
 
             {/* Hobbies Row */}
             <div>
-              <h4 className="mb-3 font-display text-base font-semibold text-slate-900 dark:text-white">
-                Hobbies & Interests
+              <h4 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Hobbies &amp; Interests
               </h4>
               <div className="flex flex-wrap gap-2.5">
                 {ABOUT.hobbies.map((hobby) => {
@@ -206,7 +172,7 @@ export default function AboutSection() {
                       key={hobby.label}
                       className="glass-card glass-card-hover flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300"
                     >
-                      <Icon className="h-3.5 w-3.5 text-cyan-500 dark:text-cyan-400" />
+                      <Icon className="h-3.5 w-3.5 text-[#b89046] dark:text-[#d4af6a]" />
                       {hobby.label}
                     </div>
                   );
@@ -216,7 +182,7 @@ export default function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Collaboration Strip (inspired by "My Creative Companions" in reel 00:20) */}
+        {/* Collaboration Strip */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -224,28 +190,22 @@ export default function AboutSection() {
           transition={{ duration: 0.65 }}
           className="mt-20"
         >
-          <h3 className="mb-7 text-center font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-            Let&apos;s <span className="gradient-text-violet">Collaborate</span>
+          <h3 className="mb-8 text-center font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+            Let&apos;s <span className="gradient-text-gold">Collaborate</span>
           </h3>
 
           <div className="mx-auto grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
             {COLLABORATIONS.map((item) => (
-              <div
-                key={item.id}
-                className="glass-card glass-card-hover relative overflow-hidden rounded-2xl p-6"
-              >
-                <div
-                  className={`pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-gradient-to-br ${item.accent} blur-2xl`}
-                />
-                <div className="relative z-10 flex items-start gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/15 to-cyan-500/15 font-display text-lg font-bold text-violet-600 dark:text-cyan-300">
+              <PremiumCard key={item.id} maxTilt={5} className="rounded-2xl p-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#d4af6a]/35 bg-[#d4af6a]/10 font-display text-sm font-bold text-[#9a7228] dark:text-[#e6c982]">
                     {PROFILE.brandInitials}
                   </div>
                   <div className="flex-1">
-                    <h4 className="font-display text-base font-bold text-violet-600 dark:text-violet-300">
+                    <h4 className="font-display text-base font-bold text-slate-900 dark:text-white">
                       {item.title}
                     </h4>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium text-[#9a7228] dark:text-[#d4af6a]">
                       {item.role}
                     </p>
                     <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -255,14 +215,14 @@ export default function AboutSection() {
                       href={item.link}
                       target={item.link.startsWith('http') ? '_blank' : undefined}
                       rel={item.link.startsWith('http') ? 'noreferrer' : undefined}
-                      className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 transition hover:gap-2 dark:text-cyan-400"
+                      className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[#9a7228] transition hover:gap-2 dark:text-[#ecd79e]"
                     >
                       {item.cta}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
                 </div>
-              </div>
+              </PremiumCard>
             ))}
           </div>
         </motion.div>

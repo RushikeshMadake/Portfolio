@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   Mail,
+  Phone,
   Linkedin,
   MapPin,
   Send,
@@ -14,6 +15,7 @@ import {
   Instagram,
 } from 'lucide-react';
 import { PROFILE, THOUGHTS } from '../data/portfolioData';
+import PremiumCard from './PremiumCard';
 
 export default function ThoughtsAndContact() {
   const [activePost, setActivePost] = useState(null);
@@ -41,7 +43,7 @@ export default function ThoughtsAndContact() {
 
   return (
     <>
-      {/* BLOG / THOUGHTS SECTION (matches video reel 00:44–00:46 & 00:50) */}
+      {/* BLOG / THOUGHTS SECTION */}
       <section id="blog" className="no-print relative py-24 sm:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -51,56 +53,60 @@ export default function ThoughtsAndContact() {
             transition={{ duration: 0.6 }}
             className="mb-12 text-center"
           >
-            <h2 className="font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-              My <span className="gradient-text-violet">Thoughts</span>
-            </h2>
-            <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400">
-              Notes on software craft, building real projects, and design clarity.
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#9a7228] dark:text-[#d4af6a]">
+              Journal
             </p>
+            <h2 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+              My <span className="gradient-text-gold">Thoughts</span>
+            </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {THOUGHTS.map((post, idx) => (
-              <motion.article
+              <motion.div
                 key={post.id}
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
-                onClick={() => setActivePost(post)}
-                className="glass-card glass-card-hover group flex cursor-pointer flex-col overflow-hidden rounded-2xl"
               >
-                {/* Editorial Thumbnail Header */}
-                <div
-                  className={`relative flex h-40 items-end bg-gradient-to-br ${post.accent} p-6 overflow-hidden`}
+                <PremiumCard
+                  onClick={() => setActivePost(post)}
+                  maxTilt={4.5}
+                  className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl"
                 >
-                  <div className="pointer-events-none absolute right-4 top-4 rounded-full border border-white/15 bg-black/30 px-2.5 py-0.5 font-mono text-[10px] text-cyan-300">
-                    {post.category}
-                  </div>
-                  <BookOpen className="pointer-events-none absolute -right-4 -bottom-4 h-28 w-28 text-white/[0.06]" />
-                  <h3 className="relative z-10 font-display text-xl font-bold uppercase leading-snug tracking-wide text-white/95 sm:text-2xl">
-                    {post.title}
-                  </h3>
-                </div>
+                  <div className="flex h-full flex-col">
+                    <div
+                      className={`relative flex h-40 items-end overflow-hidden bg-gradient-to-br ${post.accent} p-6`}
+                    >
+                      <div className="pointer-events-none absolute right-4 top-4 rounded-full border border-[#d4af6a]/30 bg-black/35 px-2.5 py-0.5 font-mono text-[10px] text-[#e0be70]">
+                        {post.category}
+                      </div>
+                      <BookOpen className="pointer-events-none absolute -right-4 -bottom-4 h-28 w-28 text-white/[0.05]" />
+                      <h3 className="relative z-10 font-display text-xl font-bold uppercase leading-snug tracking-wide text-white sm:text-2xl">
+                        {post.title}
+                      </h3>
+                    </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                    {post.date} • {post.readTime}
-                  </p>
-                  <p className="mt-2.5 flex-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
-                    {post.excerpt}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-violet-600 transition group-hover:gap-2.5 dark:text-cyan-400">
-                    Read More
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </motion.article>
+                    <div className="flex flex-1 flex-col p-6">
+                      <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        {post.date} • {post.readTime}
+                      </p>
+                      <p className="mt-2.5 flex-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300 sm:text-sm">
+                        {post.excerpt}
+                      </p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#9a7228] transition group-hover:gap-2.5 dark:text-[#ecd79e]">
+                        Read More
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </PremiumCard>
+              </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Article Reader Modal */}
         <AnimatePresence>
           {activePost && (
             <motion.div
@@ -124,7 +130,7 @@ export default function ThoughtsAndContact() {
                 >
                   <X className="h-4 w-4" />
                 </button>
-                <span className="inline-block rounded-full bg-violet-500/15 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-violet-600 dark:text-cyan-300">
+                <span className="inline-block rounded-full bg-[#d4af6a]/15 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#9a7228] dark:text-[#e0be70]">
                   {activePost.category} • {activePost.readTime}
                 </span>
                 <h3 className="mt-3 pr-8 font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
@@ -142,7 +148,7 @@ export default function ThoughtsAndContact() {
         </AnimatePresence>
       </section>
 
-      {/* CONTACT SECTION (matches video reel 00:46–00:49) */}
+      {/* CONTACT SECTION */}
       <section id="contact" className="no-print relative py-24 sm:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -152,13 +158,15 @@ export default function ThoughtsAndContact() {
             transition={{ duration: 0.6 }}
             className="mb-14 text-center"
           >
-            <h2 className="font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-              Get In <span className="gradient-text-violet">Touch</span>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#9a7228] dark:text-[#d4af6a]">
+              Contact
+            </p>
+            <h2 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+              Get In <span className="gradient-text-gold">Touch</span>
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Left Info Column */}
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -168,20 +176,19 @@ export default function ThoughtsAndContact() {
             >
               <div>
                 <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                  Let&apos;s Connect & Collaborate
+                  Let&apos;s Connect &amp; Collaborate
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                  Whether you have a project idea, internship opportunity, collaboration in mind, or just want to say hi — I&apos;d love to hear from you.
+                  Whether you have a project idea, internship opportunity, collaboration in mind, or just want to say hello — feel free to reach out.
                 </p>
 
                 <div className="mt-6 space-y-3">
-                  {/* Email Card with Copy button */}
                   <div className="glass-card glass-card-hover flex items-center justify-between gap-3 rounded-2xl p-4">
                     <a
                       href={`mailto:${PROFILE.email}`}
                       className="flex min-w-0 items-center gap-3"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4af6a]/15 text-[#9a7228] dark:text-[#e0be70]">
                         <Mail className="h-4 w-4" />
                       </span>
                       <div className="min-w-0">
@@ -196,20 +203,40 @@ export default function ThoughtsAndContact() {
                     <button
                       onClick={copyEmail}
                       aria-label="Copy email"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-violet-400 hover:text-violet-500 dark:border-white/10 dark:text-slate-400 dark:hover:text-cyan-300"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-[#d4af6a] hover:text-[#9a7228] dark:border-white/10 dark:text-slate-400 dark:hover:text-[#ecd79e]"
                     >
-                      {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copied ? (
+                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
                     </button>
                   </div>
 
-                  {/* LinkedIn Card */}
+                  <a
+                    href={PROFILE.phoneHref}
+                    className="glass-card glass-card-hover flex items-center gap-3 rounded-2xl p-4"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4af6a]/15 text-[#9a7228] dark:text-[#e0be70]">
+                      <Phone className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Phone
+                      </p>
+                      <p className="truncate text-xs font-semibold text-slate-900 dark:text-white sm:text-sm">
+                        {PROFILE.phone}
+                      </p>
+                    </div>
+                  </a>
+
                   <a
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="glass-card glass-card-hover flex items-center gap-3 rounded-2xl p-4"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4af6a]/15 text-[#9a7228] dark:text-[#e0be70]">
                       <Linkedin className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
@@ -222,9 +249,8 @@ export default function ThoughtsAndContact() {
                     </div>
                   </a>
 
-                  {/* Location Card */}
                   <div className="glass-card flex items-center gap-3 rounded-2xl p-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d4af6a]/15 text-[#9a7228] dark:text-[#e0be70]">
                       <MapPin className="h-4 w-4" />
                     </span>
                     <div>
@@ -239,21 +265,20 @@ export default function ThoughtsAndContact() {
                 </div>
               </div>
 
-              {/* Social Icon Row */}
               <div className="flex items-center gap-3">
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-cyan-400 hover:text-cyan-500 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition hover:border-[#d4af6a] hover:text-[#9a7228] dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#ecd79e]"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${PROFILE.email}`}
                   aria-label="Email"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-violet-400 hover:text-violet-500 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition hover:border-[#d4af6a] hover:text-[#9a7228] dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-[#ecd79e]"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -263,7 +288,7 @@ export default function ThoughtsAndContact() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="GitHub"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-violet-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition hover:border-[#d4af6a] dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200"
                   >
                     <Github className="h-4 w-4" />
                   </a>
@@ -274,7 +299,7 @@ export default function ThoughtsAndContact() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Instagram"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-pink-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition hover:border-[#d4af6a] dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200"
                   >
                     <Instagram className="h-4 w-4" />
                   </a>
@@ -282,7 +307,6 @@ export default function ThoughtsAndContact() {
               </div>
             </motion.div>
 
-            {/* Right Contact Form */}
             <motion.form
               onSubmit={handleSubmit}
               initial={{ opacity: 0, x: 24 }}
@@ -303,7 +327,7 @@ export default function ThoughtsAndContact() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Your Name"
-                      className="w-full rounded-xl border border-slate-200 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-violet-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400"
+                      className="w-full rounded-xl border border-slate-300 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#b89046] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#d4af6a]"
                     />
                   </div>
                   <div>
@@ -316,7 +340,7 @@ export default function ThoughtsAndContact() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="your@email.com"
-                      className="w-full rounded-xl border border-slate-200 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-violet-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400"
+                      className="w-full rounded-xl border border-slate-300 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#b89046] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#d4af6a]"
                     />
                   </div>
                 </div>
@@ -331,7 +355,7 @@ export default function ThoughtsAndContact() {
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                     placeholder="Project Discussion / Opportunity"
-                    className="w-full rounded-xl border border-slate-200 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-violet-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400"
+                    className="w-full rounded-xl border border-slate-300 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#b89046] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#d4af6a]"
                   />
                 </div>
 
@@ -345,13 +369,13 @@ export default function ThoughtsAndContact() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Tell me about your project or idea..."
-                    className="w-full resize-none rounded-xl border border-slate-200 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-violet-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400"
+                    className="w-full resize-none rounded-xl border border-slate-300 bg-white/75 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-[#b89046] dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#d4af6a]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="gradient-bg-purple flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(124,58,237,0.8)] transition hover:brightness-110"
+                  className="btn-gold flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold"
                 >
                   Send Message
                   <Send className="h-4 w-4" />
@@ -361,14 +385,13 @@ export default function ThoughtsAndContact() {
           </div>
         </div>
 
-        {/* Toast Notification */}
         <AnimatePresence>
           {toast && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 rounded-full border border-cyan-400/30 bg-slate-900/95 px-5 py-2.5 text-xs font-medium text-white shadow-2xl backdrop-blur-md"
+              className="fixed bottom-20 left-1/2 z-[90] -translate-x-1/2 rounded-full border border-[#d4af6a]/40 bg-slate-900/95 px-5 py-2.5 text-xs font-medium text-white shadow-2xl backdrop-blur-md"
             >
               {toast}
             </motion.div>
@@ -376,9 +399,8 @@ export default function ThoughtsAndContact() {
         </AnimatePresence>
       </section>
 
-      {/* FOOTER */}
       <footer className="no-print border-t border-slate-200 py-8 text-center dark:border-white/[0.07]">
-        <p className="text-xs text-slate-500 dark:text-slate-500">
+        <p className="text-xs text-slate-500">
           © {new Date().getFullYear()} {PROFILE.fullName}. Crafted with React, Tailwind CSS &amp; Framer Motion.
         </p>
       </footer>

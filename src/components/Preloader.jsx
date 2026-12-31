@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 export default function Preloader({ onComplete }) {
@@ -10,7 +9,7 @@ export default function Preloader({ onComplete }) {
 
   useEffect(() => {
     const start = Date.now();
-    const duration = 2200;
+    const duration = 2000;
 
     const timer = setInterval(() => {
       const elapsed = Date.now() - start;
@@ -26,17 +25,17 @@ export default function Preloader({ onComplete }) {
         clearInterval(timer);
         setTimeout(() => {
           setVisible(false);
-          setTimeout(() => onComplete?.(), 550);
-        }, 280);
+          setTimeout(() => onComplete?.(), 520);
+        }, 240);
       }
-    }, 30);
+    }, 28);
 
     return () => clearInterval(timer);
   }, [onComplete]);
 
   const handleSkip = () => {
     setVisible(false);
-    setTimeout(() => onComplete?.(), 300);
+    setTimeout(() => onComplete?.(), 260);
   };
 
   return (
@@ -46,63 +45,54 @@ export default function Preloader({ onComplete }) {
           key="preloader"
           onClick={handleSkip}
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04 }}
-          transition={{ duration: 0.55, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#030306] px-6 text-center cursor-pointer select-none"
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#06070a] px-6 text-center cursor-pointer select-none"
         >
-          {/* Ambient radial glow */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute left-1/2 top-1/2 h-[380px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600/15 blur-[110px]" />
-            <div className="absolute left-1/2 top-1/2 h-[220px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[90px]" />
+            <div className="absolute left-1/2 top-1/2 h-[380px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d4af6a]/[0.08] blur-[120px]" />
           </div>
 
           <motion.div
             initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="relative z-10 flex flex-col items-center"
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex w-full max-w-xl flex-col items-center"
           >
-            <h1 className="font-display text-3xl font-bold tracking-[0.14em] text-white sm:text-5xl md:text-6xl drop-shadow-[0_0_28px_rgba(255,255,255,0.28)]">
+            <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d4af6a]/40 bg-[#d4af6a]/10 font-display text-sm font-bold tracking-widest text-[#e6c982]">
+              {PROFILE.brandInitials}
+            </span>
+
+            <h1 className="font-display text-2xl font-bold tracking-[0.18em] text-white sm:text-4xl md:text-5xl">
               WELCOME TO MY WORLD
             </h1>
 
-            {/* Progress bar with rotating globe indicator */}
-            <div className="mt-8 w-full max-w-md">
-              <div className="relative flex items-center gap-3">
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 text-white shadow-[0_0_18px_rgba(56,189,248,0.55)]"
-                >
-                  <Globe className="h-4 w-4" />
-                </motion.div>
-
-                <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10">
+            <div className="mt-8 w-full max-w-sm">
+              <div className="flex items-center gap-3">
+                <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/10">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 shadow-[0_0_12px_rgba(56,189,248,0.65)]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#9a7228] via-[#d4af6a] to-[#f7ecd0] shadow-[0_0_12px_rgba(212,175,106,0.65)]"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
-
-                <span className="w-10 text-right font-mono text-xs text-slate-400">
+                <span className="w-10 text-right font-mono text-[11px] text-[#e0be70]">
                   {progress}%
                 </span>
               </div>
 
-              <div className="mt-4 h-5 overflow-hidden">
+              <div className="mt-3.5 h-5 overflow-hidden">
                 <motion.p
                   key={msgIdx}
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  className="font-mono text-xs tracking-wide text-slate-400"
+                  className="font-mono text-[11px] tracking-wide text-slate-400"
                 >
                   {PROFILE.preloaderMessages[msgIdx]}
                 </motion.p>
               </div>
             </div>
 
-            <span className="mt-10 text-[11px] uppercase tracking-[0.2em] text-slate-600">
+            <span className="mt-10 text-[10px] uppercase tracking-[0.24em] text-slate-600">
               Click anywhere to skip
             </span>
           </motion.div>

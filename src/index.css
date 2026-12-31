@@ -4,27 +4,29 @@
 
 @layer base {
   :root {
-    --bg-primary: #f6f7fb;
+    --bg-primary: #f8f7f4;
     --bg-secondary: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.82);
+    --bg-card: rgba(255, 255, 255, 0.86);
     --border-subtle: rgba(15, 23, 42, 0.08);
-    --text-primary: #0f172a;
+    --border-accent: rgba(154, 114, 40, 0.35);
+    --text-primary: #111827;
     --text-secondary: #475569;
     --text-muted: #64748b;
-    --glow-violet: rgba(168, 85, 247, 0.14);
-    --glow-cyan: rgba(56, 189, 248, 0.14);
+    --spotlight-rgb: 180, 137, 56;
+    --grid-line: rgba(17, 24, 39, 0.045);
   }
 
   .dark {
-    --bg-primary: #050508;
-    --bg-secondary: #0a0a10;
-    --bg-card: rgba(13, 13, 21, 0.72);
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --text-primary: #f8fafc;
+    --bg-primary: #08090c;
+    --bg-secondary: #0f1117;
+    --bg-card: rgba(16, 18, 24, 0.72);
+    --border-subtle: rgba(255, 255, 255, 0.075);
+    --border-accent: rgba(212, 175, 106, 0.42);
+    --text-primary: #f4f5f7;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
-    --glow-violet: rgba(168, 85, 247, 0.22);
-    --glow-cyan: rgba(56, 189, 248, 0.18);
+    --spotlight-rgb: 212, 175, 106;
+    --grid-line: rgba(255, 255, 255, 0.035);
   }
 
   html {
@@ -36,77 +38,100 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     overflow-x: hidden;
-    transition: background-color 0.35s ease, color 0.35s ease;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
 }
 
+/* Signature executive champagne-gold & platinum gradients */
 .gradient-text {
-  background: linear-gradient(120deg, #38bdf8 0%, #818cf8 45%, #a855f7 100%);
+  background: linear-gradient(125deg, #b89046 0%, #d4af6a 45%, #8f6b28 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.gradient-text-violet {
-  background: linear-gradient(120deg, #a855f7 0%, #7c3aed 55%, #6366f1 100%);
+.dark .gradient-text {
+  background: linear-gradient(125deg, #ffffff 0%, #ecd79e 52%, #c99d4e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.gradient-bg {
-  background: linear-gradient(120deg, #6366f1 0%, #8b5cf6 50%, #38bdf8 100%);
+.gradient-text-gold {
+  background: linear-gradient(120deg, #9a7228 0%, #c89d4c 55%, #8c6520 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.gradient-bg-purple {
-  background: linear-gradient(120deg, #9333ea 0%, #7c3aed 55%, #4f46e5 100%);
+.dark .gradient-text-gold {
+  background: linear-gradient(120deg, #f7ecd0 0%, #d4af6a 50%, #a87f35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(125deg, #c9a152 0%, #e4c683 50%, #b58c3e 100%);
+  color: #0b0d12;
+  box-shadow: 0 10px 30px -10px rgba(212, 175, 106, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 36px -10px rgba(212, 175, 106, 0.65);
 }
 
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .glass-card-hover {
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .glass-card-hover:hover {
-  border-color: rgba(168, 85, 247, 0.42);
-  box-shadow: 0 12px 38px -12px rgba(139, 92, 246, 0.28);
+  border-color: var(--border-accent);
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.38);
 }
 
-.hero-glow {
-  background:
-    radial-gradient(ellipse 46% 52% at 72% 45%, rgba(99, 102, 241, 0.14), transparent 70%),
-    radial-gradient(ellipse 35% 40% at 22% 30%, rgba(168, 85, 247, 0.10), transparent 72%);
+/* Golden Aura Easter Egg Mode */
+.aura-mode .glass-card {
+  border-color: rgba(212, 175, 106, 0.28);
+  box-shadow: 0 0 32px -12px rgba(212, 175, 106, 0.22);
 }
 
-.circuit-grid {
+/* Animated architectural grid background */
+.animated-grid {
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
-  background-size: 42px 42px;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gridDrift 28s linear infinite;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 35%, transparent 100%);
 }
 
-/* Custom subtle scrollbar */
+/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.35);
+  background: rgba(212, 175, 106, 0.32);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.6);
+  background: rgba(212, 175, 106, 0.6);
 }
 
-/* Soft floating animation with staggered durations */
+/* Floating skill node animation */
 @keyframes orbitFloat {
   0%, 100% {
     transform: translate3d(0, 0, 0);
@@ -115,10 +140,10 @@
     transform: translate3d(4px, -9px, 0);
   }
   50% {
-    transform: translate3d(-5px, -14px, 0);
+    transform: translate3d(-5px, -13px, 0);
   }
   75% {
-    transform: translate3d(-7px, -4px, 0);
+    transform: translate3d(-6px, -4px, 0);
   }
 }
 
@@ -127,11 +152,11 @@
   animation-delay: var(--delay, 0s);
 }
 
-/* Print styles for Resume download */
+/* Print styles for Resume PDF export */
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111827 !important;
   }
   .no-print {
     display: none !important;
@@ -140,6 +165,6 @@
     box-shadow: none !important;
     border: 1px solid #cbd5e1 !important;
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111827 !important;
   }
 }
