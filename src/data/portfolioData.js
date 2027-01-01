@@ -168,30 +168,44 @@ export const PROJECTS = [
   },
 ];
 
-// Floating tech cloud synced directly with Rushikesh's resume skills
+// Floating tech cloud synced with Rushikesh's data, AI/ML, and web stack
 export const FLOATING_SKILLS = [
-  { id: 'python', name: 'Python', color: '#3776AB', x: 22, y: 24, size: 70, dur: 7.4, delay: 0 },
-  { id: 'pandas', name: 'Pandas', color: '#e2e8f0', x: 38, y: 22, size: 64, dur: 8.0, delay: 0.4 },
-  { id: 'numpy', name: 'NumPy', color: '#38bdf8', x: 54, y: 22, size: 64, dur: 7.2, delay: 0.9 },
-  { id: 'sql', name: 'SQL', color: '#60a5fa', x: 70, y: 24, size: 64, dur: 7.8, delay: 0.2 },
-  { id: 'powerbi', name: 'Power BI', color: '#facc15', x: 86, y: 28, size: 64, dur: 8.2, delay: 0.7 },
-  { id: 'sklearn', name: 'Scikit-learn', color: '#fb923c', x: 12, y: 56, size: 64, dur: 7.6, delay: 0.5 },
-  { id: 'fastapi', name: 'FastAPI', color: '#2dd4bf', x: 29, y: 58, size: 64, dur: 8.4, delay: 1.1 },
-  { id: 'streamlit', name: 'Streamlit', color: '#fb7185', x: 46, y: 56, size: 64, dur: 7.0, delay: 0.3 },
-  { id: 'postgres', name: 'PostgreSQL', color: '#60a5fa', x: 63, y: 58, size: 64, dur: 8.1, delay: 0.8 },
-  { id: 'matplotlib', name: 'Matplotlib', color: '#d4af6a', x: 80, y: 60, size: 64, dur: 7.5, delay: 1.2 },
-  { id: 'git', name: 'Git & GitHub', color: '#F05032', x: 22, y: 82, size: 58, dur: 8.6, delay: 0.4 },
-  { id: 'excel', name: 'MS Excel', color: '#4ade80', x: 50, y: 82, size: 58, dur: 7.9, delay: 1.0 },
-  { id: 'cpp', name: 'C / C++', color: '#38bdf8', x: 74, y: 82, size: 58, dur: 8.3, delay: 0.6 },
+  // Row 1 — Core Python, Data Science & AI
+  { id: 'python', name: 'Python', color: '#3776AB', x: 11, y: 16, size: 60, dur: 7.4, delay: 0 },
+  { id: 'statistics', name: 'Statistics', color: '#e0be70', x: 27, y: 16, size: 58, dur: 7.9, delay: 0.4 },
+  { id: 'ml', name: 'Machine Learning', color: '#f59e0b', x: 43, y: 16, size: 58, dur: 7.3, delay: 0.8 },
+  { id: 'dl', name: 'Deep Learning', color: '#38bdf8', x: 59, y: 16, size: 58, dur: 8.1, delay: 0.2 },
+  { id: 'genai', name: 'GenAI', color: '#34d399', x: 75, y: 16, size: 58, dur: 7.6, delay: 1.0 },
+  { id: 'powerbi', name: 'Power BI', color: '#facc15', x: 90, y: 16, size: 58, dur: 8.2, delay: 0.6 },
+  // Row 2 — Analytics & SQL
+  { id: 'pandas', name: 'Pandas', color: '#e2e8f0', x: 18, y: 40, size: 58, dur: 8.0, delay: 0.5 },
+  { id: 'numpy', name: 'NumPy', color: '#38bdf8', x: 34, y: 40, size: 58, dur: 7.2, delay: 0.9 },
+  { id: 'sklearn', name: 'Scikit-learn', color: '#fb923c', x: 50, y: 40, size: 58, dur: 7.6, delay: 0.3 },
+  { id: 'matplotlib', name: 'Matplotlib', color: '#d4af6a', x: 66, y: 40, size: 58, dur: 7.5, delay: 1.2 },
+  { id: 'sql', name: 'SQL', color: '#60a5fa', x: 82, y: 40, size: 58, dur: 7.8, delay: 0.1 },
+  // Row 3 — Backend, Data & Engineering Tools
+  { id: 'postgres', name: 'PostgreSQL', color: '#60a5fa', x: 11, y: 64, size: 58, dur: 8.1, delay: 0.7 },
+  { id: 'fastapi', name: 'FastAPI', color: '#2dd4bf', x: 27, y: 64, size: 58, dur: 8.4, delay: 1.1 },
+  { id: 'streamlit', name: 'Streamlit', color: '#fb7185', x: 43, y: 64, size: 58, dur: 7.0, delay: 0.3 },
+  { id: 'excel', name: 'MS Excel', color: '#4ade80', x: 59, y: 64, size: 58, dur: 7.9, delay: 0.9 },
+  { id: 'git', name: 'Git & GitHub', color: '#F05032', x: 75, y: 64, size: 58, dur: 8.5, delay: 0.4 },
+  { id: 'cpp', name: 'C / C++', color: '#38bdf8', x: 90, y: 64, size: 58, dur: 8.3, delay: 0.6 },
+  // Row 4 — Web Development
+  { id: 'html', name: 'HTML5', color: '#E34F26', x: 18, y: 86, size: 58, dur: 7.7, delay: 0.2 },
+  { id: 'css', name: 'CSS3', color: '#38bdf8', x: 34, y: 86, size: 58, dur: 8.2, delay: 0.8 },
+  { id: 'js', name: 'JavaScript', color: '#F7DF1E', x: 50, y: 86, size: 58, dur: 7.4, delay: 0.5 },
+  { id: 'tailwind', name: 'Tailwind CSS', color: '#06B6D4', x: 66, y: 86, size: 58, dur: 7.8, delay: 1.0 },
+  { id: 'react', name: 'React', color: '#61DAFB', x: 82, y: 86, size: 58, dur: 7.1, delay: 0.3 },
 ];
 
 export const SKILL_CATEGORIES = [
   {
     title: 'Programming & Analysis',
     items: [
-      { name: 'Python', level: 88 },
+      { name: 'Python', level: 90 },
       { name: 'Pandas', level: 84 },
       { name: 'NumPy', level: 82 },
+      { name: 'Statistics', level: 80 },
       { name: 'C / C++ (IIT Bombay Certified)', level: 76 },
     ],
   },
@@ -213,12 +227,23 @@ export const SKILL_CATEGORIES = [
     ],
   },
   {
-    title: 'Machine Learning',
+    title: 'AI & Machine Learning',
     items: [
+      { name: 'Machine Learning', level: 82 },
+      { name: 'Deep Learning', level: 76 },
+      { name: 'GenAI', level: 76 },
       { name: 'Scikit-learn', level: 80 },
       { name: 'Logistic Regression', level: 82 },
-      { name: 'Feature Scaling (StandardScaler)', level: 80 },
-      { name: 'Model Evaluation (Basic)', level: 76 },
+    ],
+  },
+  {
+    title: 'Web Development',
+    items: [
+      { name: 'HTML5', level: 88 },
+      { name: 'CSS3', level: 86 },
+      { name: 'JavaScript', level: 82 },
+      { name: 'Tailwind CSS', level: 82 },
+      { name: 'React', level: 78 },
     ],
   },
   {
@@ -250,7 +275,7 @@ export const SKILL_CATEGORIES = [
 // Real Resume Content
 export const RESUME = {
   summary:
-    'Final-year Electronics and Computer Engineering student with a strong interest in Data Analytics and Python programming. Familiar with Python, SQL, Pandas, NumPy, Matplotlib and basic Machine Learning concepts. Hands-on experience in developing predictive machine learning projects and data-driven applications. Eager to apply analytical and problem-solving skills to real-world business problems.',
+    'Final-year Electronics and Computer Engineering student at SVIT College, Nashik, with strong interests in Data Analytics, Python programming, Embedded Systems, and IoT. Experienced with Python, SQL, PostgreSQL, Pandas, NumPy, Matplotlib, Seaborn, foundational Machine Learning, FastAPI, and Streamlit, alongside hardware-software automation projects using Arduino, ESP8266 and STM32. Completed a Python and Machine Learning Internship at R3 System India Pvt. Ltd. (Jan–Feb 2026) and eager to apply technical and analytical skills to real-world challenges.',
   education: [
     {
       degree: 'Bachelor of Engineering – Electronics and Computer Engineering',
@@ -323,6 +348,31 @@ export const RESUME = {
         'Developed a library management application using Python and Streamlit.',
         'Implemented book management and data storage.',
         'Designed an interactive interface for managing library records.',
+      ],
+    },
+    {
+      title: 'Smart Home Automation System Using Artificial Intelligence',
+      stack: 'Artificial Intelligence, Embedded Systems, IoT',
+      points: [
+        'Designed an AI-powered smart home automation system for intelligent appliance control.',
+        'Combined embedded hardware concepts with IoT connectivity for automated home monitoring.',
+        'Focused on energy awareness and responsive real-world convenience.',
+      ],
+    },
+    {
+      title: 'Radar Detection Using Arduino',
+      stack: 'Arduino, Sensors, Embedded C',
+      points: [
+        'Built an Arduino-based radar detection system using sensor integration to scan surroundings.',
+        'Implemented object detection with real-time distance and angle visualization.',
+      ],
+    },
+    {
+      title: 'IoT-Based Smart Industrial Water Management System Using STM32',
+      stack: 'STM32, IoT, Embedded Systems',
+      points: [
+        'Developed an STM32-powered IoT solution for smart industrial water monitoring.',
+        'Integrated water-level sensing and automated control concepts to help reduce wastage.',
       ],
     },
   ],

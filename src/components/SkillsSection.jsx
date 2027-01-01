@@ -48,6 +48,59 @@ function TechGlyph({ id, color }) {
       );
     case 'cpp':
       return <span className="font-display text-xs font-black text-[#38bdf8]">C/C++</span>;
+    case 'statistics':
+      return (
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#e0be70" strokeWidth="1.9" strokeLinecap="round">
+          <path d="M4 20V14" />
+          <path d="M9.5 20V9" />
+          <path d="M15 20V12" />
+          <path d="M20 20V5" />
+          <path d="M3 20h18" />
+        </svg>
+      );
+    case 'ml':
+      return <span className="font-display text-xs font-black text-[#f59e0b]">ML</span>;
+    case 'dl':
+      return <span className="font-display text-xs font-black text-[#38bdf8]">DL</span>;
+    case 'genai':
+      return (
+        <span className="bg-gradient-to-r from-[#34d399] to-[#ecd79e] bg-clip-text font-display text-[11px] font-black text-transparent">
+          GenAI
+        </span>
+      );
+    case 'html':
+      return (
+        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#E34F26]/15 font-display text-[11px] font-black text-[#E34F26]">
+          H5
+        </div>
+      );
+    case 'css':
+      return (
+        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#1572B6]/15 font-display text-[11px] font-black text-[#38bdf8]">
+          C3
+        </div>
+      );
+    case 'js':
+      return (
+        <div className="flex h-7 w-7 items-end justify-end rounded bg-[#F7DF1E] p-0.5 text-[11px] font-extrabold leading-none text-slate-950">
+          JS
+        </div>
+      );
+    case 'tailwind':
+      return (
+        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="#06B6D4">
+          <path d="M12 6c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3C15.6 7.2 14.5 6 12 6ZM7 12c-2.7 0-4.3 1.3-5 4 1-1.3 2.2-1.8 3.5-1.5.8.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.6 2.2 2.7 0 4.3-1.3 5-4-1 1.3-2.2 1.8-3.5 1.5-.8-.2-1.3-.7-1.9-1.3-1-1-2.1-2.2-4.6-2.2Z" />
+        </svg>
+      );
+    case 'react':
+      return (
+        <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="#61DAFB" strokeWidth="1.5">
+          <circle cx="12" cy="12" r="2" fill="#61DAFB" stroke="none" />
+          <ellipse cx="12" cy="12" rx="10" ry="4" />
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+        </svg>
+      );
     default:
       return (
         <span className="font-mono text-xs font-bold" style={{ color }}>
@@ -84,7 +137,7 @@ export default function SkillsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65 }}
-          className="glass-card relative mb-10 hidden h-[280px] w-full overflow-hidden rounded-3xl md:block"
+          className="glass-card relative mb-10 hidden h-[390px] w-full overflow-hidden rounded-3xl md:block"
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,106,0.09),transparent_68%)]" />
           <div className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-wider text-slate-400/75">
@@ -152,7 +205,6 @@ export default function SkillsSection() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_CATEGORIES.map((category, cIdx) => {
             const isSoft = category.title === 'Soft Skills';
-            const isWideTech = category.title === 'Frameworks & Tools';
             return (
               <motion.div
                 key={category.title}
@@ -160,13 +212,7 @@ export default function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: cIdx * 0.05 }}
-                className={
-                  isSoft
-                    ? 'sm:col-span-2 lg:col-span-3'
-                    : isWideTech
-                      ? 'sm:col-span-2 lg:col-span-2'
-                      : ''
-                }
+                className={isSoft ? 'sm:col-span-2 lg:col-span-3' : ''}
               >
                 <PremiumCard maxTilt={isSoft ? 2.5 : 5} className="h-full rounded-2xl p-6">
                   <h3 className="mb-5 font-display text-base font-bold text-slate-900 dark:text-white">
@@ -177,9 +223,7 @@ export default function SkillsSection() {
                     className={
                       isSoft
                         ? 'grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-5'
-                        : isWideTech
-                          ? 'grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2'
-                          : 'space-y-4'
+                        : 'space-y-4'
                     }
                   >
                     {category.items.map((item) => (
