@@ -21,6 +21,7 @@ export const PROFILE = {
     'Final-year Electronics & Computer Engineering student turning data into actionable insights with Python, SQL, and Machine Learning.',
   rotatingRoles: [
     'Aspiring Data Analyst',
+    'Embedded System & IoT',
     'Python & Machine Learning Intern',
     'Data-Driven Problem Solver',
     'Electronics & Computer Engineering Student',
