@@ -10,8 +10,8 @@ export const PROFILE = {
   email: 'rushikeshmadake2005@gmail.com',
   phone: '+91-8999918430',
   phoneHref: 'tel:+918999918430',
-  linkedinUrl: 'https://www.linkedin.com/in/rushikesh-madake-249bb8344',
-  linkedinLabel: 'linkedin.com/in/rushikesh-madake-249bb8344',
+  linkedinUrl: 'https://www.linkedin.com/in/rushikeshmadake',
+  linkedinLabel: 'linkedin.com/in/rushikeshmadake',
   // Add your GitHub profile URL here anytime
   githubUrl: '',
   instagramUrl: '',
@@ -191,10 +191,16 @@ export const SKILL_CATEGORIES = [
   {
     title: 'Soft Skills',
     items: [
-      { name: 'Problem Solving', level: 90 },
+      { name: 'Problem-Solving', level: 90 },
       { name: 'Analytical Thinking', level: 88 },
-      { name: 'Quick Learning', level: 88 },
+      { name: 'Communication', level: 84 },
       { name: 'Teamwork', level: 86 },
+      { name: 'Time Management', level: 84 },
+      { name: 'Adaptability', level: 86 },
+      { name: 'Quick Learning', level: 88 },
+      { name: 'Critical Thinking', level: 86 },
+      { name: 'Attention to Detail', level: 88 },
+      { name: 'Self-Motivation', level: 90 },
     ],
   },
 ];
@@ -287,7 +293,18 @@ export const RESUME = {
     { label: 'Tools', value: 'Jupyter Notebook, VS Code, Git, GitHub' },
     { label: 'Other', value: 'MS Excel' },
   ],
-  softSkills: ['Problem Solving', 'Analytical Thinking', 'Quick Learning', 'Teamwork'],
+  softSkills: [
+    'Problem-Solving',
+    'Analytical Thinking',
+    'Communication',
+    'Teamwork',
+    'Time Management',
+    'Adaptability',
+    'Quick Learning',
+    'Critical Thinking',
+    'Attention to Detail',
+    'Self-Motivation',
+  ],
 };
 
 // Real Certifications from Rushikesh's Resume

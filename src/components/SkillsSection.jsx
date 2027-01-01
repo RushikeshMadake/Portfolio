@@ -148,47 +148,66 @@ export default function SkillsSection() {
           ))}
         </div>
 
-        {/* 6 Categorized Progress Cards with 3D Tilt & Spotlight */}
+        {/* Categorized Progress Cards with 3D Tilt & Spotlight */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_CATEGORIES.map((category, cIdx) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: cIdx * 0.05 }}
-            >
-              <PremiumCard maxTilt={5} className="h-full rounded-2xl p-6">
-                <h3 className="mb-5 font-display text-base font-bold text-slate-900 dark:text-white">
-                  {category.title}
-                </h3>
+          {SKILL_CATEGORIES.map((category, cIdx) => {
+            const isSoft = category.title === 'Soft Skills';
+            const isWideTech = category.title === 'Frameworks & Tools';
+            return (
+              <motion.div
+                key={category.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: cIdx * 0.05 }}
+                className={
+                  isSoft
+                    ? 'sm:col-span-2 lg:col-span-3'
+                    : isWideTech
+                      ? 'sm:col-span-2 lg:col-span-2'
+                      : ''
+                }
+              >
+                <PremiumCard maxTilt={isSoft ? 2.5 : 5} className="h-full rounded-2xl p-6">
+                  <h3 className="mb-5 font-display text-base font-bold text-slate-900 dark:text-white">
+                    {category.title}
+                  </h3>
 
-                <div className="space-y-4">
-                  {category.items.map((item) => (
-                    <div key={item.name}>
-                      <div className="mb-1.5 flex items-center justify-between text-xs">
-                        <span className="font-medium text-slate-700 dark:text-slate-300">
-                          {item.name}
-                        </span>
-                        <span className="font-mono text-[11px] text-[#9a7228] dark:text-[#e0be70]">
-                          {item.level}%
-                        </span>
+                  <div
+                    className={
+                      isSoft
+                        ? 'grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-5'
+                        : isWideTech
+                          ? 'grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2'
+                          : 'space-y-4'
+                    }
+                  >
+                    {category.items.map((item) => (
+                      <div key={item.name}>
+                        <div className="mb-1.5 flex items-center justify-between gap-2 text-xs">
+                          <span className="font-medium text-slate-700 dark:text-slate-300">
+                            {item.name}
+                          </span>
+                          <span className="font-mono text-[11px] text-[#9a7228] dark:text-[#e0be70]">
+                            {item.level}%
+                          </span>
+                        </div>
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/[0.07]">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            whileInView={{ width: `${item.level}%` }}
+                            viewport={{ once: true, amount: 0.4 }}
+                            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                            className="h-full rounded-full bg-gradient-to-r from-[#9a7228] via-[#d4af6a] to-[#f3dfad]"
+                          />
+                        </div>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/[0.07]">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${item.level}%` }}
-                          viewport={{ once: true, amount: 0.4 }}
-                          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#9a7228] via-[#d4af6a] to-[#f3dfad]"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </PremiumCard>
-            </motion.div>
-          ))}
+                    ))}
+                  </div>
+                </PremiumCard>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

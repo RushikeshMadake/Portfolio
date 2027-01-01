@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import {
   ArrowRight,
   BookOpen,
@@ -8,6 +9,7 @@ import {
   Linkedin,
   MapPin,
   Send,
+  Loader2,
   Copy,
   Check,
   X,
@@ -20,8 +22,14 @@ import PremiumCard from './PremiumCard';
 export default function ThoughtsAndContact() {
   const [activePost, setActivePost] = useState(null);
   const [copied, setCopied] = useState(false);
-  const [toast, setToast] = useState('');
+  const [sending, setSending] = useState(false);
+  const [toast, setToast] = useState({ message: '', type: 'success' });
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast({ message: '', type: 'success' }), 4200);
+  };
 
   const copyEmail = () => {
     navigator.clipboard?.writeText(PROFILE.email);
@@ -29,16 +37,44 @@ export default function ThoughtsAndContact() {
     setTimeout(() => setCopied(false), 1800);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(form.subject || `Portfolio Inquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`,
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setToast('Opening your email client to send message!');
-    setForm({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setToast(''), 3500);
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      showToast('EmailJS configuration is missing in .env.', 'error');
+      return;
+    }
+
+    setSending(true);
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: form.name,
+          from_name: form.name,
+          email: form.email,
+          from_email: form.email,
+          reply_to: form.email,
+          subject: form.subject,
+          title: form.subject,
+          message: form.message,
+          to_email: PROFILE.email,
+        },
+        { publicKey },
+      );
+
+      showToast('Message sent successfully! I will get back to you soon.', 'success');
+      setForm({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      showToast('Could not send message. Please check your EmailJS settings or email directly.', 'error');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -375,10 +411,20 @@ export default function ThoughtsAndContact() {
 
                 <button
                   type="submit"
-                  className="btn-gold flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold"
+                  disabled={sending}
+                  className="btn-gold flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  Send Message
-                  <Send className="h-4 w-4" />
+                  {sending ? (
+                    <>
+                      Sending...
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    </>
+                  ) : (
+                    <>
+                      Send Message
+                      <Send className="h-4 w-4" />
+                    </>
+                  )}
                 </button>
               </div>
             </motion.form>
@@ -386,14 +432,18 @@ export default function ThoughtsAndContact() {
         </div>
 
         <AnimatePresence>
-          {toast && (
+          {toast.message && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="fixed bottom-20 left-1/2 z-[90] -translate-x-1/2 rounded-full border border-[#d4af6a]/40 bg-slate-900/95 px-5 py-2.5 text-xs font-medium text-white shadow-2xl backdrop-blur-md"
+              className={`fixed bottom-20 left-1/2 z-[90] -translate-x-1/2 rounded-full border bg-slate-900/95 px-5 py-2.5 text-xs font-medium text-white shadow-2xl backdrop-blur-md ${
+                toast.type === 'error'
+                  ? 'border-rose-400/50 text-rose-200'
+                  : 'border-emerald-400/45 text-emerald-100'
+              }`}
             >
-              {toast}
+              {toast.message}
             </motion.div>
           )}
         </AnimatePresence>
