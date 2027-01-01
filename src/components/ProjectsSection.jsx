@@ -4,13 +4,16 @@ import { Code2, ExternalLink, X, Sparkles, Layers } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import PremiumCard from './PremiumCard';
 
-const CATEGORIES = ['All', 'Machine Learning', 'Data & Python'];
+const CATEGORIES = ['All', 'Machine Learning', 'Data & Python', 'Embedded & IoT'];
 
 function ProjectMockup({ type }) {
   const palettes = {
     loan: 'from-[#171920] via-[#211d15] to-[#0b0c10]',
     mental: 'from-[#131820] via-[#1c2129] to-[#0b0c10]',
     library: 'from-[#18171c] via-[#1f1c16] to-[#0b0c10]',
+    smarthome: 'from-[#161920] via-[#221d14] to-[#0b0c10]',
+    radar: 'from-[#0e1714] via-[#131e1b] to-[#090c0e]',
+    water: 'from-[#0f1720] via-[#15202b] to-[#090c10]',
   };
 
   return (
@@ -98,6 +101,103 @@ function ProjectMockup({ type }) {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {type === 'smarthome' && (
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-[9px] uppercase tracking-wider text-slate-400">AI Home Hub</div>
+              <div className="font-display text-base font-bold text-[#ecd79e]">4 Devices Active</div>
+            </div>
+            <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[9px] font-semibold text-emerald-300">
+              Auto Mode
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              ['Lighting', 'ON', true],
+              ['Climate', '24°C', true],
+              ['Security', 'Armed', true],
+              ['Power Save', 'AI', false],
+            ].map(([name, status, active]) => (
+              <div
+                key={name}
+                className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2"
+              >
+                <span className="text-[10px] text-slate-300">{name}</span>
+                <span
+                  className={`font-mono text-[9px] font-semibold ${
+                    active ? 'text-[#ecd79e]' : 'text-emerald-300'
+                  }`}
+                >
+                  {status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {type === 'radar' && (
+        <div className="flex h-28 items-center justify-center">
+          <svg viewBox="0 0 220 115" className="h-full w-full max-w-[230px]" fill="none">
+            <path d="M20 105 A90 90 0 0 1 200 105" stroke="rgba(212,175,106,0.28)" strokeWidth="1.2" />
+            <path d="M50 105 A60 60 0 0 1 170 105" stroke="rgba(212,175,106,0.25)" strokeWidth="1.2" />
+            <path d="M80 105 A30 30 0 0 1 140 105" stroke="rgba(212,175,106,0.22)" strokeWidth="1.2" />
+            <line x1="20" y1="105" x2="200" y2="105" stroke="rgba(212,175,106,0.35)" strokeWidth="1.2" />
+            <line x1="110" y1="105" x2="110" y2="15" stroke="rgba(212,175,106,0.18)" strokeDasharray="3 3" />
+            <line x1="110" y1="105" x2="162" y2="32" stroke="rgba(212,175,106,0.18)" strokeDasharray="3 3" />
+            <line x1="110" y1="105" x2="58" y2="32" stroke="rgba(212,175,106,0.18)" strokeDasharray="3 3" />
+            <path d="M110 105 L168 38 A90 90 0 0 0 128 17 Z" fill="url(#radarBeam)" />
+            <circle cx="152" cy="54" r="4" fill="#34d399" />
+            <circle cx="152" cy="54" r="8" stroke="#34d399" strokeOpacity="0.45" />
+            <circle cx="110" cy="105" r="3.5" fill="#ecd79e" />
+            <defs>
+              <linearGradient id="radarBeam" x1="110" y1="105" x2="160" y2="25">
+                <stop offset="0%" stopColor="#34d399" stopOpacity="0.05" />
+                <stop offset="100%" stopColor="#34d399" stopOpacity="0.32" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      )}
+
+      {type === 'water' && (
+        <div className="grid h-28 grid-cols-12 items-center gap-3">
+          <div className="col-span-5 flex h-full flex-col items-center justify-end rounded-xl border border-white/10 bg-white/[0.04] p-2">
+            <div className="relative h-20 w-full overflow-hidden rounded-lg border border-sky-400/30 bg-slate-950/60">
+              <div className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-sky-600/80 via-sky-400/70 to-cyan-300/60" />
+              <div className="absolute inset-x-0 top-1.5 text-center font-mono text-[9px] font-bold text-white">
+                68%
+              </div>
+            </div>
+            <span className="mt-1 font-mono text-[8px] uppercase tracking-wider text-slate-400">
+              Tank Level
+            </span>
+          </div>
+          <div className="col-span-7 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[9px] text-sky-300">STM32 Node</span>
+              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[8px] text-emerald-300">
+                Online
+              </span>
+            </div>
+            {[
+              ['Flow Rate', 'Normal'],
+              ['Pump Control', 'Auto'],
+              ['IoT Sync', 'Live'],
+            ].map(([k, v]) => (
+              <div
+                key={k}
+                className="flex items-center justify-between rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[9px]"
+              >
+                <span className="text-slate-400">{k}</span>
+                <span className="font-mono font-semibold text-[#ecd79e]">{v}</span>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

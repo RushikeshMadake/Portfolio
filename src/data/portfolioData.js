@@ -40,12 +40,14 @@ export const PROFILE = {
 
 export const ABOUT = {
   paragraphs: [
-    "I'm Rushikesh Madake — a final-year Electronics and Computer Engineering student at SVIT College, Nashik, with a strong passion for Data Analytics and Python programming.",
-    'I work comfortably with Python, SQL, PostgreSQL, Pandas, NumPy, Matplotlib, Seaborn, and foundational Machine Learning — building predictive models and interactive data-driven applications with FastAPI and Streamlit.',
-    'Recently, I completed a Python and Machine Learning Internship at R3 System India Pvt. Ltd. (Jan – Feb 2026), where I focused on data preprocessing, model development, and shipping a Loan Approval Prediction System. I am eager to apply analytical and problem-solving skills to real-world business challenges.',
+    "I'm Rushikesh Madake, a final-year Electronics and Computer Engineering student at SVIT College, Nashik, with a strong interest in Data Analytics, Python Programming, Embedded Systems, and the Internet of Things (IoT).",
+    'I have hands-on experience with Python, SQL, PostgreSQL, Pandas, NumPy, Matplotlib, Seaborn, and foundational Machine Learning. I enjoy building predictive models and interactive data-driven applications using FastAPI and Streamlit.',
+    'Alongside software development, I am passionate about Embedded Systems and IoT, where I enjoy combining hardware and software to develop smart solutions. My projects include a Smart Home Automation System, Smart Building Water Management System, and Radar System, reflecting my interest in automation, sensor integration, and real-world problem-solving.',
+    'I also completed a Python and Machine Learning Internship at R3 System India Pvt. Ltd. (Jan–Feb 2026), where I worked on data preprocessing, model development, and a Loan Approval Prediction System.',
+    'I am continuously learning, exploring new technologies, and looking for opportunities to apply my technical and analytical skills to solve real-world challenges.',
   ],
   stats: [
-    { value: 3, suffix: '+', label: 'ML & Python Projects', icon: 'code' },
+    { value: 6, suffix: '+', label: 'Total Projects', icon: 'code' },
     { value: 12, suffix: '+', label: 'Tools & Libraries', icon: 'layers' },
     { value: 4, suffix: '', label: 'Certifications', icon: 'award' },
     { value: 2, suffix: '', label: 'Internships', icon: 'zap' },
@@ -122,6 +124,45 @@ export const PROJECTS = [
     tags: ['Python', 'Streamlit', 'Data Storage'],
     mockupType: 'library',
     image: '/images/library-management-project.jpg',
+    codeUrl: '',
+    liveUrl: '',
+  },
+  {
+    id: 'smart-home-ai',
+    title: 'Smart Home Automation System Using Artificial Intelligence',
+    category: 'Embedded & IoT',
+    description:
+      'AI-powered smart home automation system designed for intelligent appliance control, energy awareness, and seamless everyday convenience.',
+    details:
+      'Combines Embedded Systems, IoT connectivity, and Artificial Intelligence concepts to automate home appliances based on user needs and ambient conditions, supporting smart monitoring and responsive control.',
+    tags: ['Artificial Intelligence', 'Embedded Systems', 'IoT', 'Automation'],
+    mockupType: 'smarthome',
+    codeUrl: '',
+    liveUrl: '',
+  },
+  {
+    id: 'radar-detection-arduino',
+    title: 'Radar Detection Using Arduino',
+    category: 'Embedded & IoT',
+    description:
+      'Arduino-based radar detection system that scans its surroundings using sensor integration to detect objects and visualize distance in real time.',
+    details:
+      'Hardware-software project built with Arduino and distance sensing to sweep a detection arc, identify nearby objects, and display live range and angle feedback cleanly.',
+    tags: ['Arduino', 'Sensors', 'Embedded C', 'IoT'],
+    mockupType: 'radar',
+    codeUrl: '',
+    liveUrl: '',
+  },
+  {
+    id: 'smart-water-stm32',
+    title: 'IoT-Based Smart Industrial Water Management System Using STM32',
+    category: 'Embedded & IoT',
+    description:
+      'STM32-powered IoT system for smart industrial water monitoring, automated level control, and efficient resource utilization.',
+    details:
+      'Integrates the STM32 microcontroller with water-level sensing and IoT monitoring concepts to automate industrial water management workflows, reduce wastage, and provide real-time operational visibility.',
+    tags: ['STM32', 'IoT', 'Embedded Systems', 'Sensor Integration'],
+    mockupType: 'water',
     codeUrl: '',
     liveUrl: '',
   },
