@@ -263,14 +263,6 @@ export default function ProjectsSection() {
             ))}
           </AnimatePresence>
         </motion.div>
-
-        <p className="mt-7 text-center text-[11px] text-slate-500">
-          Projects sourced directly from your resume — add GitHub or live demo links anytime in{' '}
-          <code className="rounded bg-slate-200/70 px-1.5 py-0.5 font-mono text-[#9a7228] dark:bg-white/[0.06] dark:text-[#e0be70]">
-            src/data/portfolioData.js
-          </code>
-          .
-        </p>
       </div>
 
       {/* Project Detail Modal */}
